@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1>Đây là trang chủ</h1>
+
+<!--4 cú pháp  -->
+<!-- ${} : làm việc với biểu thức -->
+<!-- *{} : làm viec với thuộc tính của đối tượng-->
+<!-- @{} : làm việc với đường dẫn -->
+<!-- #{} : làm việc với message -->
+<h1 th:text="${name}">.....</h1>
+
+<ul th:object="${student}">
+    <li th:text="*{name}">Tên</li>
+    <li th:text="*{age}">Tuổi</li>
+</ul>
+
+<!-- các thuộc tính của thuymeleaf -->
+<!--Thuộc tính của HTML-->
+<img th:src="${url}">
+<!--Các thuộc tính đăc trưng-->
+<!-- text, utext(in HTML), object, field(id, name, value),if, unless, foreach  -->
+
+<p th:if="${student.age>10}">
+    Tuổi lớn hơn 10
+</p>
+<p th:unless="${student.age>10}">
+    Tuổi nhỏ hơn hoặc bằng 10
+</p>
+
+<!-- vong lặp -->
+<ul th:each="num,loop : ${arrays}">
+    <li th:text="|Tôi là ${student.name} - Tôi năm nay ${student.age} tuổi. Tôi chưa gặp trường hợp này bao giờ|"></li>
+</ul>
+
+<p th:text="#{name}"></p>
+</body>
+</html>
